@@ -1,0 +1,251 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cucipro - WashPro Cuci Motor</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;max-width:390px;background:#f2f5f8;box-shadow:0 0 0 1px #e6ebf1;font-family:Roboto,system-ui,-apple-system,Segoe UI,Arial;background:#f2f5f8;color:#0a1930;padding-bottom:78px}
+.top{background:#0a1930;color:#fff;padding:12px 14px 16px;position:sticky;top:0;z-index:20}
+.toprow{display:flex;align-items:center;gap:11px}
+.iconbtn{width:48px;height:48px;border:0;border-radius:14px;background:#1a344d;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.logo{width:52px;height:52px;border-radius:14px;background:#fdeecb;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0}.logo img{width:100%;height:100%;object-fit:cover}.logo svg{width:30px;height:30px}
+.brand{flex:1;min-width:0}.brand b{font-size:22px;line-height:1}.brand p{margin:4px 0 0;font-size:13px;color:#9fb0c0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.searchrow{display:flex;gap:10px;margin-top:13px}.search{flex:1;background:#1a344d;border-radius:13px;padding:13px 14px;display:flex;gap:9px;color:#8fa1b3;align-items:center}.search input{border:0;outline:0;background:transparent;color:#fff;width:100%;font-size:16px}.search input::placeholder{color:#8fa1b3}
+.addkasir{border:0;background:#ff7a00;color:#fff;border-radius:13px;padding:0 20px;font-weight:800;font-size:17px;cursor:pointer}
+main{padding:0;max-width:390px;margin:0 auto;background:#fff;min-height:100vh}
+.card{background:#fff;border:1px solid #e6ebf1;border-radius:18px;padding:16px;margin:12px}
+.card h3{margin:0;font-size:18px}.card p.sub{margin:6px 0 0;color:#6b7a8d;font-size:13px}
+label{display:block;font-weight:700;font-size:16px;margin:18px 0 8px;color:#0a1930}
+input,select,textarea{width:100%;padding:15px 16px;border:1px solid #e6ebf1;border-radius:13px;font-size:16px;background:#fff;color:#0a1930}
+textarea{min-height:92px;resize:vertical}
+.btn{border:0;border-radius:12px;padding:15px;width:100%;font-weight:800;font-size:16px;cursor:pointer}.primary{background:#0a1930;color:#fff}.orange{background:#ff7a00;color:#fff}.green{background:#16a34a;color:#fff}.grey{background:#eef2f6;color:#0a1930}
+.small{font-size:13px;color:#6b7a8d}.ok{color:#16a34a;font-weight:700}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px}.kpis div{background:#fff;border:1px solid #e6ebf1;border-radius:16px;padding:14px}.kpis small{color:#6b7a8d}.kpis b{font-size:19px;display:block;margin-top:4px}
+/* LAYANAN - persis screenshot: card putih, yang dipilih peach + border orange */
+.svc{display:flex;align-items:center;gap:13px;border:1px solid #e6ebf1;border-radius:16px;padding:15px 14px;margin:0 12px 10px;cursor:pointer;background:#fff}
+.svc.on{background:#fff3d0;border-color:#e8a91c}
+.svc .ic{width:42px;height:42px;border-radius:11px;background:#f2f5f8;display:flex;align-items:center;justify-content:center;flex-shrink:0}.svc .ic svg{width:24px;height:24px}
+.svc b{flex:1;font-size:17px}.svc span{font-weight:800;font-size:17px}
+/* KARYAWAN - persis screenshot: 2 kolom, radio lingkaran kiri, nama tengah */
+.empLabel{font-weight:700;font-size:16px;margin:20px 12px 10px}
+.empgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 12px}
+.emp{display:flex;align-items:center;justify-content:center;gap:10px;border:1px solid #e6ebf1;border-radius:13px;padding:16px 12px;cursor:pointer;font-weight:700;font-size:16px;background:#fff}
+.emp.on{background:#fff3d0;border-color:#e8a91c}
+.radio{width:26px;height:26px;border:1.5px solid #d6dde5;border-radius:50%;flex-shrink:0;background:#fff}.emp.on .radio{border-color:#ff7a00;display:flex;align-items:center;justify-content:center}.emp.on .radio:after{content:"";width:13px;height:13px;border-radius:50%;background:#ff7a00}
+.empFoot{margin:14px 12px 0;color:#6b7a8d;font-size:13px}.empFoot a{color:#0a1930;font-weight:700;text-decoration:none}
+.paybox{border:1px solid #e6ebf1;border-radius:14px;padding:14px;margin:14px 12px 0;background:#fbfcfe}.paygrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.paygrid div{background:#fff;border:1px solid #e6ebf1;border-radius:12px;padding:11px}.paygrid .hi{background:#fff3d0;border-color:#f5b301}
+table{width:100%;border-collapse:collapse;font-size:13.5px}th,td{border-bottom:1px solid #eef2f6;padding:8px;text-align:left;vertical-align:top}
+/* BOTTOM NAV - persis screenshot */
+.bottom{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #e6ebf1;display:flex;z-index:20;padding-bottom:4px}
+.bottom button{flex:1;border:0;background:transparent;padding:10px 0 8px;color:#5b6b80;font-weight:700;font-size:14px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px}.bottom button svg{width:26px;height:26px}.bottom button.on{color:#ff7a00}.bottom button.on:after{content:"";display:block;height:4px;width:34px;background:#ff7a00;border-radius:99px;margin-top:4px}
+.drawer{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:40;display:none}.drawer.open{display:block}.drawer .panel{width:280px;max-width:86%;height:100%;background:#fff;padding:18px}.drawer button{width:100%;text-align:left;border:0;background:transparent;padding:12px;border-radius:11px;font-weight:700;cursor:pointer}.drawer button.on{background:#0a1930;color:#fff}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:50;display:none;align-items:flex-end;justify-content:center}.modal.open{display:flex}.modal .box{background:#fff;width:100%;max-width:390px;border-radius:18px 18px 0 0;padding:18px;max-height:88vh;overflow:auto}
+.logoBig{border:1px solid #e6ebf1;border-radius:16px;padding:22px 16px;text-align:center;margin:12px}.logoBig img{width:130px;height:130px;object-fit:cover;border-radius:14px}
+.logoBig b{font-size:18px}.logoBig p{color:#6b7a8d;font-size:14px;margin:8px 0 0;line-height:1.5}
+
+/* RESPONSIF - HP & LAPTOP (GitHub Pages) */
+@media (max-width:600px){
+  body{max-width:100%!important;box-shadow:none!important}
+  .svc{margin:0 12px 10px}.empgrid{grid-template-columns:1fr 1fr}.kpis{grid-template-columns:1fr 1fr}
+  .btn,.addkasir{min-height:44px}
+}
+@media (min-width:601px) and (max-width:900px){
+  body{max-width:640px!important}
+  .empgrid{grid-template-columns:1fr 1fr}.kpis{grid-template-columns:1fr 1fr}
+}
+@media (min-width:901px){
+  body{max-width:980px!important}
+  main{max-width:980px!important}
+  .top{max-width:980px;margin:0 auto}
+  .bottom{max-width:980px;left:50%;transform:translateX(-50%);border-left:1px solid #e6ebf1;border-right:1px solid #e6ebf1}
+  .kpis{grid-template-columns:repeat(4,1fr)}
+  .empgrid{grid-template-columns:repeat(4,1fr)}
+  /* Layanan jadi 2 kolom di laptop */
+  #app .svc{margin:0 0 10px}
+}
+</style></head><body>
+<div class="top"><div class="toprow"><button class="iconbtn" onclick="toggleDrawer(true)">☰</button><div class="logo" id="headLogo"><svg viewBox="0 0 24 24" fill="none" stroke="#ff7a00" stroke-width="2"><path d="M3 9l1.5-5h15L21 9"/><path d="M4 9h16v11H4z"/><path d="M9 20v-6h6v6"/></svg></div><div class="brand"><b id="headApp">Cucipro</b><p id="headSub">WashPro Cuci Motor • Owner</p></div><button class="iconbtn" onclick="logout()">⇪</button></div>
+<div class="searchrow"><div class="search">🔍 <input id="q" placeholder="Cari plat / customer..." oninput="render()"></div><button class="addkasir" onclick="go('kasir')">+ Kasir</button></div></div>
+<div class="drawer" id="drawer" onclick="toggleDrawer(false)"><div class="panel" onclick="event.stopPropagation()"><h3 style="margin:0" id="drawerTitle">Cucipro</h3><p class="small">Menu Utama — Kasir pertama</p><div id="drawerMenu"></div><button class="btn grey" style="margin-top:12px" onclick="toggleDrawer(false)">Tutup</button></div></div>
+<main id="app"></main>
+<div class="bottom"><button id="b-kasir" class="on" onclick="go('kasir')"><b>🧾</b>Kasir</button><button id="b-tx" onclick="go('tx')"><b>▦</b>Transaksi</button><button id="b-lap" onclick="go('lap')"><b>↗</b>Laporan</button><button id="b-lain" onclick="go('lain')"><b>☰</b>Lainnya</button></div>
+<div class="modal" id="modal"><div class="box" id="modalBox"></div></div>
+<script>
+/* LOGO FOTO YANG NEMPEL DI HTML - 3 kunci:
+   1) Foto dikompres jadi dataURL kecil, disimpan di localStorage
+   2) Logo default tertanam di variabel LOGO_DEFAULT di dalam file ini
+   3) Tombol "Download HTML + Logo" membuat file HTML baru dengan logo saat ini DITEMPELKAN ke dalam file, jadi file hasil download sudah berisi foto logo. */
+var LOGO_DEFAULT = ""; // jika kosong, tampil ikon toko. Setelah ganti logo, tombol Download HTML akan mengisi ini.
+var LOGO_SAVED = localStorage.getItem('cucipro_logo') || LOGO_DEFAULT;
+function logoHTML(){ return LOGO_SAVED ? '<img src="'+LOGO_SAVED+'" alt="Logo">' : '<svg viewBox="0 0 24 24" fill="none" stroke="#ff7a00" stroke-width="2"><path d="M3 9l1.5-5h15L21 9"/><path d="M4 9h16v11H4z"/><path d="M9 20v-6h6v6"/></svg>'; }
+function applyLogo(){ document.getElementById('headLogo').innerHTML = logoHTML(); }
+function onLogoFile(input){
+  var f = input.files && input.files[0]; if(!f) return;
+  var rd = new FileReader();
+  rd.onload = function(e){
+    var img = new Image();
+    img.onload = function(){
+      var max = 600, s = Math.min(1, max/Math.max(img.width, img.height));
+      var c = document.createElement('canvas'); c.width = Math.round(img.width*s); c.height = Math.round(img.height*s);
+      c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+      LOGO_SAVED = c.toDataURL('image/jpeg', 0.72); // kompres ~30-80KB, muat di HTML
+      try{ localStorage.setItem('cucipro_logo', LOGO_SAVED); }catch(e){}
+      applyLogo(); render();
+      alert('Foto logo tersimpan. Sekarang klik "Download HTML + Logo" supaya logo ikut di dalam file HTML.');
+    };
+    img.src = e.target.result;
+  };
+  rd.readAsDataURL(f);
+}
+function downloadHTMLwithLogo(){
+  var html = document.documentElement.outerHTML;
+  // Tempelkan logo saat ini ke variabel LOGO_DEFAULT di file hasil download
+  // Escape logo agar aman di dalam string JS
+  var escaped = LOGO_SAVED.replace(/\\/g,'\\\\').replace(/'/g,"\\'");
+  // Ganti baris LOGO_DEFAULT yang lama dengan yang baru
+  html = html.replace(/var LOGO_DEFAULT = "";/, "var LOGO_DEFAULT = '" + escaped + "';");
+  // Jika file lama sudah pernah ada logonya, ganti juga isi yang lama
+  html = html.replace(/var LOGO_DEFAULT = '[^']*';/, "var LOGO_DEFAULT = '" + escaped + "';");
+  var blob = new Blob([html], {type:'text/html'});
+  var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'cucipro-logo-foto.html';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); }, 2000);
+  alert('HTML terdownload sebagai cucipro-logo-foto.html - logonya sudah tertanam di dalam file itu. Buka file itu di HP lain pun logonya tetap tampil, tanpa perlu pilih foto lagi.');
+}
+</script>
+<script>
+/* =====================================================
+   CUCIPRO - app.js
+   Susunan: 1.Data 2.Helper 3.Navigasi 4.Render 5.Kasir
+            6.Transaksi 7.Laporan PDF 8.Pengaturan Logo 9.Login
+   ===================================================== */
+
+const KEY='cucipro_baru_v1';
+let DB=JSON.parse(localStorage.getItem(KEY)||'null')||{
+ brand:{app:'Cucipro',company:'WashPro Cuci Motor',addr:'Jl. Raya Motor No. 12, Jakarta',phone:'0812-3456-7890',logo:''},
+ login:{user:'owner',pass:'owner123'},
+ emp:[{name:'Juna'},{name:'Luki'},{name:'Made'},{name:'Kadek'}],
+ prices:[{type:'Motor Kecil',price:20000},{type:'Motor Besar',price:30000},{type:'Motor Matic',price:25000}],
+ services:[{name:'Cuci Biasa',price:18000,icon:'💧'},{name:'Cuci + Wax',price:30000,icon:'✨'},{name:'Cuci Detail',price:60000,icon:'🧴'},{name:'Cuci Mesin',price:25000,icon:'⚙️'}],
+ disc:[{name:'Natal',type:'persen',value:10,for:'Semua',washCount:0,start:'2026-12-24',end:'2026-12-26'},{name:'Tumpek Landep',type:'persen',value:15,for:'Semua',washCount:0,start:'2026-12-20',end:'2026-12-20'}],
+ tx:[], inv:[{name:'Shampo',qty:5,cond:'Baik',updated:'2026-12-14'},{name:'Kain Lap',qty:12,cond:'Baik',updated:'2026-12-14'}],
+ customers:{}
+};
+let tab='kasir', sel={svc:0,vehicle:0,emp:'',pay:0,cust:'',phone:'',plat:'',washCount:1}, curDisc='', logged=sessionStorage.getItem('cucipro_login')=='1';
+function save(){localStorage.setItem(KEY,JSON.stringify(DB));head()}
+function money(n){return 'Rp '+Number(n||0).toLocaleString('id-ID')}
+function head(){document.getElementById('headApp').textContent=DB.brand.app;document.getElementById('headSub').textContent=DB.brand.company+' • Owner';document.getElementById('drawerTitle').textContent=DB.brand.app;document.getElementById('headLogo').innerHTML=DB.brand.logo?`<img src="${DB.brand.logo}">`:'<svg viewBox="0 0 24 24" fill="none" stroke="#ff7a00" stroke-width="2"><path d="M3 9l1.5-5h15L21 9"/><path d="M4 9h16v11H4z"/><path d="M9 20v-6h6v6"/></svg>'}
+function toggleDrawer(o){document.getElementById('drawer').classList.toggle('open',o)}
+function go(t){tab=t;document.querySelectorAll('.bottom button').forEach(b=>b.classList.remove('on'));let m={kasir:'b-kasir',tx:'b-tx',lap:'b-lap',lain:'b-lain',set:'b-lain',emp:'b-lain',harga:'b-lain',disc:'b-lain',inv:'b-lain'};if(m[t])document.getElementById(m[t]).classList.add('on');render()}
+function closeModal(){document.getElementById('modal').classList.remove('open')}
+function logout(){sessionStorage.removeItem('cucipro_login');location.reload()}
+function render(){
+ let menu=[['kasir','Kasir','Transaksi & pembayaran'],['tx','Transaksi','Riwayat & hapus'],['harga','Harga Kendaraan','Harga per jenis'],['disc','Diskon','Hari raya & jumlah cuci'],['emp','Karyawan','Sumber tombol pekerja'],['inv','Inventori','Alat, bahan, qty'],['lap','Laporan','Preview & PDF'],['set','Pengaturan','Logo, brand & password']];
+ document.getElementById('drawerMenu').innerHTML=menu.map(x=>`<button class="${tab==x[0]?'on':''}" onclick="go('${x[0]}');toggleDrawer(false)">${x[1]}<br><span class="small">${x[2]}</span></button>`).join('');
+ let el=document.getElementById('app');
+ if(!logged){el.innerHTML=`<div class="card"><h3>Login Owner</h3><p class="sub">Username: owner &nbsp; Password awal: owner123</p><label>Username</label><input id="lu"><label>Password</label><input id="lp" type="password"><button class="btn primary" style="margin-top:12px" onclick="doLogin()">Masuk</button><p id="lmsg" class="ok"></p><p class="small">Ganti password di Pengaturan setelah login.</p></div>`;return}
+ if(tab=='kasir'){
+  let s=DB.services[sel.svc]; let vp=DB.prices[sel.vehicle]; let base=s.price; let discAmt=0,discName='';
+  if(curDisc!==''){let d=DB.disc[Number(curDisc)];if(d){discAmt=d.type=='persen'?Math.round(base*d.value/100):Number(d.value);discName=d.name}}
+  // diskon otomatis jumlah cuci: jika pelanggan sudah >= washCount, pakai diskon itu
+  let custHist=DB.customers[sel.plat||sel.phone]||0;
+  let total=Math.max(0,base-discAmt); let ch=Math.max(0,sel.pay-total);
+  let q=(document.getElementById('q')?.value||'').toLowerCase();
+  el.innerHTML=`<div class="kpis"><div><small>Transaksi hari ini</small><b>${DB.tx.length}</b></div><div><small>Omzet</small><b>${money(DB.tx.reduce((a,b)=>a+b.total,0))}</b></div></div>
+  <div class="card"><h3>Kasir</h3><p class="sub">Isi dari atas ke bawah. Nama & HP tersusun vertikal.</p>
+  <label>Nama Pelanggan</label><input placeholder="Nama pelanggan" value="${sel.cust}" oninput="sel.cust=this.value">
+  <label>No HP</label><input placeholder="08xxxxxxxxxx" value="${sel.phone}" oninput="sel.phone=this.value">
+  <label>Plat Kendaraan</label><input placeholder="DK 1234 AB" value="${sel.plat}" oninput="sel.plat=this.value.toUpperCase()">
+  <label>Jenis Kendaraan — harga otomatis</label><div class="row">${DB.prices.map((p,i)=>`<button class="btn ${sel.vehicle==i?'primary':'grey'}" onclick="sel.vehicle=${i};render()">${p.type}<br><small>${money(p.price)}</small></button>`).join('')}</div>
+  <label>Jenis Cuci</label>${DB.services.map((x,i)=>`<div class="svc ${sel.svc==i?'on':''}" onclick="sel.svc=${i};render()"><span class="ic">${x.icon}</span><b>${x.name}</b><span>${money(x.price)}</span></div>`).join('')}
+  <label>Karyawan yang Mengerjakan — klik tombol</label><div class="empgrid">${DB.emp.map(e=>`<div class="emp ${sel.emp==e.name?'on':''}" onclick="sel.emp='${e.name}';render()"><span class="radio"></span>${e.name}</div>`).join('')}</div><p class="small" style="margin:8px 0 0">${DB.emp.length} karyawan terbaca dari menu Karyawan</p>
+  <label>Jumlah Cuci Pelanggan Ini</label><input type="number" value="${sel.washCount}" oninput="sel.washCount=Number(this.value||1)">
+  <p class="small">Riwayat plat / HP ini: ${custHist} kali cuci.</p>
+  <label>Diskon — pilih cepat</label><select onchange="curDisc=this.value;render()"><option value="">Tanpa Diskon</option>${DB.disc.map((x,i)=>`<option value="${i}" ${String(curDisc)==String(i)?'selected':''}>${x.name} — ${x.type=='persen'?x.value+'%':money(x.value)} (${x.start||''} s/d ${x.end||''})</option>`).join('')}</select>
+  <div class="paybox"><label style="margin-top:0">Uang yang Dibayarkan (Tunai)</label><input type="number" placeholder="0" value="${sel.pay||''}" oninput="sel.pay=Number(this.value||0);render()">
+  <div class="paygrid"><div><div class="small">Total Bayar</div><b style="font-size:19px">${money(total)}</b></div><div class="hi"><div class="small">Kembalian</div><b style="font-size:19px;color:#b45309">${money(ch)}</b></div></div>
+  <p class="small" style="margin:8px 0 0">Layanan ${money(base)} − Diskon ${discName?discName+' ':''}${money(discAmt)} = Total ${money(total)} • Kendaraan ${vp.type} ${money(vp.price)} (info harga)</p></div>
+  <button class="btn orange" style="margin-top:14px" onclick="doTx()">Simpan Transaksi & Lihat Struk</button><p id="msg" class="ok"></p></div>`}
+ if(tab=='tx'){let q=(document.getElementById('q')?.value||'').toLowerCase();let list=DB.tx.filter(t=>(t.cust+' '+t.plat+' '+t.svc).toLowerCase().includes(q));
+  el.innerHTML=`<div class="card"><h3>Transaksi</h3><p class="sub">Cari lewat kolom pencarian di atas. Hapus transaksi otomatis mengurangi riwayat cuci pelanggan.</p><table><tr><th>Tanggal</th><th>Pelanggan / Plat</th><th>Cuci / Pekerja</th><th>Total / Kembali</th><th></th></tr>${list.map((t,i)=>`<tr><td>${t.date}</td><td>${t.cust}<br><span class="small">${t.plat||''} • ${t.phone||''}</span></td><td>${t.svc}<br><span class="small">${t.emp}</span></td><td>${money(t.total)}<br><span class="small">Kembali ${money(t.change||0)}</span></td><td><button onclick="delTx(${DB.tx.indexOf(t)})">Hapus</button></td></tr>`).join('')||'<tr><td colspan=5>Belum ada transaksi</td></tr>'}</table></div>`}
+ if(tab=='lap'){let total=DB.tx.reduce((a,b)=>a+b.total,0);
+  el.innerHTML=`<div class="card"><h3>Laporan Keuangan</h3><p class="sub">Preview dulu, lalu download. PDF berisi kop perusahaan + logo, tabel, total omzet.</p><label>Preview Laporan</label><div style="border:1px solid var(--line);border-radius:12px;padding:12px;max-height:260px;overflow:auto"><b>${DB.brand.company}</b><br><span class="small">${DB.brand.addr} • ${DB.brand.phone}</span><table style="margin-top:10px"><tr><th>Tanggal</th><th>Pelanggan</th><th>Total</th></tr>${DB.tx.map(t=>`<tr><td>${t.date}</td><td>${t.cust} (${t.plat||''})</td><td>${money(t.total)}</td></tr>`).join('')||'<tr><td colspan=3>Belum ada data</td></tr>'}</table><p><b>Total Omzet: ${money(total)}</b> • Transaksi: ${DB.tx.length}</p></div>
+  <button class="btn green" style="margin-top:12px" onclick="downloadPDF()">Download PDF Laporan</button><button class="btn grey" style="margin-top:8px" onclick="openPDF()">Buka PDF di Tab Baru</button><p id="pdfMsg" class="ok"></p></div>`}
+ if(tab=='lain'){el.innerHTML=`<div class="card"><h3>Lainnya</h3><button class="btn grey" style="margin-top:8px" onclick="go('harga')">Harga Kendaraan</button><button class="btn grey" style="margin-top:8px" onclick="go('disc')">Diskon</button><button class="btn grey" style="margin-top:8px" onclick="go('emp')">Karyawan</button><button class="btn grey" style="margin-top:8px" onclick="go('inv')">Inventori</button><button class="btn primary" style="margin-top:8px" onclick="go('set')">Pengaturan</button></div>`}
+ if(tab=='emp'){el.innerHTML=`<div class="card"><h3>Karyawan</h3><p class="sub">Ini sumber tunggal tombol pekerja di Kasir.</p><label>Nama Karyawan Baru</label><input id="newEmp"><button class="btn primary" style="margin-top:10px" onclick="let v=document.getElementById('newEmp').value.trim();if(v){DB.emp.push({name:v});save();render()}">Tambah Karyawan</button><table style="margin-top:12px">${DB.emp.map((e,i)=>`<tr><td>${e.name}</td><td><button onclick="DB.emp.splice(${i},1);save();render()">Hapus</button></td></tr>`).join('')}</table></div>`}
+ if(tab=='harga'){el.innerHTML=`<div class="card"><h3>Harga per Jenis Kendaraan</h3>${DB.prices.map((p,i)=>`<div class="row"><input value="${p.type}" onchange="DB.prices[${i}].type=this.value;save()"><input type="number" value="${p.price}" onchange="DB.prices[${i}].price=Number(this.value);save()"></div>`).join('')}<button class="btn primary" style="margin-top:10px" onclick="DB.prices.push({type:'Jenis Baru',price:0});save();render()">+ Tambah Jenis</button></div>
+ <div class="card"><h3>Layanan Cuci</h3>${DB.services.map((s,i)=>`<div class="row"><input value="${s.name}" onchange="DB.services[${i}].name=this.value;save()"><input type="number" value="${s.price}" onchange="DB.services[${i}].price=Number(this.value);save()"></div>`).join('')}<button class="btn primary" style="margin-top:10px" onclick="DB.services.push({name:'Layanan Baru',price:0,icon:'✨'});save();render()">+ Tambah Layanan</button></div>`}
+ if(tab=='disc'){el.innerHTML=`<div class="card"><h3>Diskon</h3><p class="sub">Nama hari raya bisa diketik sendiri. Tanggal mulai / selesai tersusun vertikal, bisa dipilih dari kalender HP.</p>
+ <label>Nama Diskon / Hari Raya</label><input id="dName" placeholder="misal Natal / Tumpek Landep / Cuci ke-5">
+ <label>Berlaku untuk Jenis Kendaraan</label><select id="dFor"><option>Semua</option>${DB.prices.map(p=>`<option>${p.type}</option>`).join('')}</select>
+ <label>Tipe</label><select id="dType"><option value="persen">Persen %</option><option value="nominal">Nominal Rp</option></select>
+ <label>Nilai</label><input id="dVal" type="number">
+ <label>Minimal Jumlah Cuci (0 = tanpa syarat)</label><input id="dWash" type="number" value="0">
+ <label>Tanggal Mulai</label><input id="dStart" type="date">
+ <label>Tanggal Selesai</label><input id="dEnd" type="date">
+ <button class="btn primary" style="margin-top:12px" onclick="DB.disc.push({name:document.getElementById('dName').value||'Diskon',type:document.getElementById('dType').value,value:Number(document.getElementById('dVal').value||0),for:document.getElementById('dFor').value,washCount:Number(document.getElementById('dWash').value||0),start:document.getElementById('dStart').value,end:document.getElementById('dEnd').value});save();render()">Simpan Diskon</button>
+ <table style="margin-top:12px"><tr><th>Nama</th><th>Nilai</th><th>Periode</th><th></th></tr>${DB.disc.map((x,i)=>`<tr><td>${x.name}<br><span class="small">${x.for} • min cuci ${x.washCount||0}</span></td><td>${x.type=='persen'?x.value+'%':money(x.value)}</td><td><span class="small">${x.start||''} s/d ${x.end||''}</span></td><td><button onclick="DB.disc.splice(${i},1);save();render()">Hapus</button></td></tr>`).join('')}</table></div>`}
+ if(tab=='inv'){el.innerHTML=`<div class="card"><h3>Inventori — Alat & Bahan</h3><p class="sub">Update Qty / Kondisi kapan saja — mingguan / bulanan.</p><div class="row"><input id="iName" placeholder="Nama alat / bahan"><input id="iQty" type="number" placeholder="Qty"></div><label>Kondisi</label><input id="iCond" placeholder="Baik / Rusak / Habis"><button class="btn primary" style="margin-top:10px" onclick="DB.inv.push({name:document.getElementById('iName').value,qty:Number(document.getElementById('iQty').value||0),cond:document.getElementById('iCond').value,updated:new Date().toISOString().slice(0,10)});save();render()">Tambah</button>
+ <table style="margin-top:12px"><tr><th>Nama</th><th>Qty</th><th>Kondisi</th><th>Update Terakhir</th><th></th></tr>${DB.inv.map((x,i)=>`<tr><td>${x.name}</td><td><input type="number" value="${x.qty}" style="width:70px;padding:6px" onchange="DB.inv[${i}].qty=Number(this.value);DB.inv[${i}].updated=new Date().toISOString().slice(0,10);save()"></td><td><input value="${x.cond}" style="width:90px;padding:6px" onchange="DB.inv[${i}].cond=this.value;save()"></td><td><span class="small">${x.updated||''}</span></td><td><button onclick="DB.inv.splice(${i},1);save();render()">Hapus</button></td></tr>`).join('')}</table></div>`}
+ if(tab=='set'){el.innerHTML=`<div class="card"><h3>Pengaturan</h3>
+ <div class="logoBig">${DB.brand.logo?`<img src="${DB.brand.logo}"><p class="small">Logo foto tersimpan — klik Pilih Foto untuk ganti</p>`:`<b>Belum ada logo</b><p class="small">Pilih foto logo dari perangkat. Di hosting sendiri ini jalan penuh — foto dikompres otomatis lalu disimpan.</p>`}</div>
+ <label>Pilih Foto Logo</label><input type="file" accept="image/*" onchange="onLogo(this)"><p id="logoMsg" class="ok"></p>
+ <label>Nama Aplikasi</label><input id="bApp" value="${DB.brand.app}"><label>Nama Perusahaan</label><input id="bComp" value="${DB.brand.company}"><label>Alamat</label><textarea id="bAddr">${DB.brand.addr}</textarea><label>Telepon</label><input id="bPhone" value="${DB.brand.phone}">
+ <button class="btn primary" style="margin-top:12px" onclick="saveBrand()">Simpan Brand</button>
+ <label style="margin-top:22px">Ganti Password Owner</label><input id="np" type="password" placeholder="Password baru"><button class="btn grey" style="margin-top:8px" onclick="DB.login.pass=document.getElementById('np').value;save();alert('Password diganti')">Ganti Password</button>
+ <p class="small" style="margin-top:10px">Login saat ini: ${DB.login.user} / password yang tersimpan di Pengaturan.</p></div>`}
+}
+function doLogin(){let u=document.getElementById('lu').value,p=document.getElementById('lp').value;if(u==DB.login.user&&p==DB.login.pass){sessionStorage.setItem('cucipro_login','1');logged=true;render()}else document.getElementById('lmsg').textContent='Username / password salah'}
+function onLogo(inp){let f=inp.files&&inp.files[0];if(!f)return;let img=new Image();let u=URL.createObjectURL(f);img.onload=()=>{let c=document.createElement('canvas');let s=Math.min(1,800/Math.max(img.width,img.height));c.width=img.width*s;c.height=img.height*s;c.getContext('2d').drawImage(img,0,0,c.width,c.height);DB.brand.logo=c.toDataURL('image/jpeg',0.75);save();render();let m=document.getElementById('logoMsg');if(m)m.textContent='Foto dipilih: '+f.name+' — klik Simpan Brand';URL.revokeObjectURL(u)};img.src=u}
+function saveBrand(){DB.brand.app=document.getElementById('bApp').value;DB.brand.company=document.getElementById('bComp').value;DB.brand.addr=document.getElementById('bAddr').value;DB.brand.phone=document.getElementById('bPhone').value;save();render();alert('Brand tersimpan. Logo foto tersimpan.')}
+function doTx(){let s=DB.services[sel.svc];let discAmt=0;if(curDisc!==''){let d=DB.disc[Number(curDisc)];discAmt=d.type=='persen'?Math.round(s.price*d.value/100):Number(d.value)}let total=Math.max(0,s.price-discAmt);let ch=Math.max(0,sel.pay-total);let key=sel.plat||sel.phone;DB.customers[key]=(DB.customers[key]||0)+1;let t={date:new Date().toLocaleString('id-ID'),cust:sel.cust||'Pelanggan',phone:sel.phone,plat:sel.plat,svc:s.name,emp:sel.emp,total,pay:sel.pay,change:ch};DB.tx.push(t);save();
+ document.getElementById('modal').classList.add('open');document.getElementById('modalBox').innerHTML=`<div class="center"><b style="font-size:20px">${DB.brand.company}</b><p class="small">${DB.brand.addr} • ${DB.brand.phone}</p><hr><p style="text-align:left">Pelanggan: ${t.cust}<br>Plat: ${t.plat||'-'}<br>Layanan: ${t.svc}<br>Pekerja: ${t.emp||'-'}<br>Total: ${money(total)}<br>Bayar: ${money(sel.pay)}<br>Kembalian: ${money(ch)}</p><p class="ok">Transaksi tersimpan</p></div><button class="btn primary no-print" onclick="window.print()">Cetak / Simpan Struk</button><button class="btn grey no-print" style="margin-top:8px" onclick="closeModal()">Tutup</button>`;sel.pay=0;sel.cust='';sel.phone='';sel.plat=''}
+function delTx(i){let t=DB.tx[i];let key=t.plat||t.phone;if(DB.customers[key])DB.customers[key]=Math.max(0,DB.customers[key]-1);DB.tx.splice(i,1);save();render()}
+function makePDF(){let {jsPDF}=window.jspdf;let doc=new jsPDF();if(DB.brand.logo){try{doc.addImage(DB.brand.logo,'JPEG',14,10,22,22)}catch(e){}}doc.setFontSize(17);doc.text(DB.brand.company,40,20);doc.setFontSize(11);doc.text(DB.brand.addr,40,27);doc.text('Laporan Keuangan — '+new Date().toLocaleDateString('id-ID'),14,40);let y=50;DB.tx.forEach((t,i)=>{doc.text(`${i+1}. ${t.date} | ${t.cust} (${t.plat||''}) | ${t.svc} | ${t.emp} | ${t.total}`,14,y);y+=7;if(y>275){doc.addPage();y=15}});let total=DB.tx.reduce((a,b)=>a+b.total,0);doc.text('TOTAL OMZET: '+money(total),14,y+8);doc.text('Jumlah transaksi: '+DB.tx.length,14,y+15);return doc}
+function downloadPDF(){try{makePDF().save('Laporan-Keuangan-'+new Date().toISOString().slice(0,10)+'.pdf');document.getElementById('pdfMsg').textContent='File PDF terdownload — cek folder Download.'}catch(e){document.getElementById('pdfMsg').textContent='Gagal: '+e.message}}
+function openPDF(){window.open(URL.createObjectURL(makePDF().output('blob')),'_blank')}
+head();render();
+
+
+/* Patch Pengaturan: tambahkan blok Logo Foto + Download HTML + Logo */
+(function(){
+  var _render = window.render;
+  window.render = function(){
+    try{ _render(); }catch(e){}
+    try{ applyLogo(); }catch(e){}
+    // Jika sedang di halaman Pengaturan, sisipkan blok logo foto di atas
+    var app = document.getElementById('app');
+    if(app && app.innerHTML.indexOf('Logo Usaha') !== -1 && !document.getElementById('logoFotoBlock')){
+      var div = document.createElement('div');
+      div.id = 'logoFotoBlock';
+      div.className = 'card';
+      div.innerHTML = '<h3>Logo Foto Usaha</h3><p class="sub">Pilih foto logo, lalu Download HTML + Logo supaya logo ikut di dalam file HTML.</p>'
+        + '<div class="logoBig" style="margin-top:12px">' + logoHTML() + '<p class="small">Preview logo saat ini</p></div>'
+        + '<label>Pilih Foto Logo dari Galeri HP</label><input type="file" accept="image/*" onchange="onLogoFile(this)">'
+        + '<p class="small">Foto otomatis dikompres jadi kecil supaya muat di dalam file HTML.</p>'
+        + '<button class="btn orange" style="margin-top:12px" onclick="downloadHTMLwithLogo()">⬇ Download HTML + Logo</button>'
+        + '<p class="small" style="margin-top:8px">File yang terdownload: <b>cucipro-logo-foto.html</b> — buka file itu di HP / laptop mana saja, logonya tetap tampil.</p>';
+      app.insertBefore(div, app.firstChild);
+    }
+  };
+  window.addEventListener('load', function(){ applyLogo(); });
+})();
+</script>
+<script>
+/* FORMAT UANG - GitHub version: ribuan pakai titik, 0 jadi "0", tanpa ,00 */
+window.fmtRupiah = function(n){
+  var v = parseInt(String(n||'').toString().replace(/[^0-9-]/g,''),10);
+  if(!v) return '0';
+  return v.toLocaleString('id-ID');
+};
+window.fmtUangInput = function(el){
+  var d = el.value.replace(/[^0-9]/g,'');
+  if(!d){ el.value=''; return; }
+  el.value = parseInt(d,10).toLocaleString('id-ID');
+};
+// Terapkan ke semua input uang yang ada
+document.addEventListener('input', function(e){
+  if(e.target && (e.target.id==='bayar' || e.target.placeholder && e.target.placeholder.toLowerCase().indexOf('bayar')!==-1 || e.target.placeholder && e.target.placeholder.toLowerCase().indexOf('uang')!==-1)){
+    window.fmtUangInput(e.target);
+  }
+});
+</script>
+</body></html>
